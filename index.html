@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Producción - Planificación</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding: 20px; background-color: #f4f7f9; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background-color: white; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+        th, td { border: 1px solid #dfe6e9; padding: 12px; text-align: left; }
+        th { background-color: #3498db; color: white; font-weight: 600; }
+        input[type="number"], input[type="text"] { padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 90%; }
+        button { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; margin-right: 10px; }
+        #add-shot-btn { background-color: #2ecc71; color: white; margin-top: 20px; }
+        .break-btn { background-color: #f39c12; color: white; margin-left: 5px; } 
+        #save-plan-btn { background-color: #f39c12; color: white; }
+        #start-production-btn { background-color: #e74c3c; color: white; font-weight: bold; }
+        #reset-session-btn { background-color: #9b59b6; color: white; } 
+        #export-csv-btn { background-color: #007f3f; color: white; } 
+        .action-bar { margin-top: 30px; }
+        .shot-row { cursor: grab; } 
+        .shot-row.dragging { opacity: 0.5; }
+        .shot-row.active-drop { border-top: 2px solid #3498db; }
+    </style>
+</head>
+<body>
+
+    <h1>🎬 Carga del Plan de Rodaje</h1>
+
+    <div style="margin-bottom: 25px; padding: 15px; border: 1px solid #ccc; border-radius: 5px; background-color: #ecf0f1;">
+        <label for="production-name" style="font-weight: bold; margin-right: 10px;">Nombre de la Producción:</label>
+        <input type="text" id="production-name" placeholder="Ej: Campaña Invierno 2025 - Día 1" style="padding: 8px; border: 1px solid #bdc3c7; border-radius: 4px; width: 400px;">
+    </div>
+
+    <div id="plan-table-container">
+        <table id="shot-list">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th style="width: 200px;">Fotoreferencia (URL)</th>
+                    <th style="width: 100px;">Duración (min)</th>
+                    <th>Modelo/Talento</th> <th>Acción</th> <th>Detalles Arte/Props</th>
+                    <th>Detalles Cámara</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="shot-body">
+                </tbody>
+        </table>
+        
+        <button id="add-shot-btn">+ Agregar Foto/Toma</button>
+        <button id="add-break-desayuno-btn" class="break-btn">☕ Agregar Break: Desayuno</button>
+        <button id="add-break-almuerzo-btn" class="break-btn">🍽️ Agregar Break: Almuerzo</button>
+        <button id="add-break-cena-btn" class="break-btn">🌙 Agregar Break: Cena</button>
+    </div>
+
+    <div class="action-bar">
+        <button id="save-plan-btn">💾 Guardar Plan Localmente</button>
+        <button id="start-production-btn">🚀 INICIAR SEGUIMIENTO EN VIVO</button>
+        <button id="reset-session-btn">🔄 Reiniciar Progreso del Día</button>
+        <button id="export-csv-btn">📊 Exportar a CSV/Excel</button>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
